@@ -9,29 +9,34 @@ Download a build from the [releases](../../releases) page.
 
 ## Compared with the Electron build
 
-MarkText v0.20.0 native release, built with NativeBoat v0.1.0-alpha.2, against
-the official Electron build (`marktext-win-x64-0.20.0`):
+MarkText v0.20.0.3 native release, built with NativeBoat v0.1.0-alpha.7,
+against the official Electron build (`marktext-win-x64-0.20.0`):
 
 | Metric | Electron | Native | Change |
 |---|---:|---:|---:|
-| Download (ZIP) | 166.0 MB | 88.5 MB | 47% smaller |
-| Installed folder | 458.7 MB | 274.9 MB | 40% smaller |
-| Files on disk | 108 | 23 | 79% fewer |
-| Time to window | 794 ms | 150 ms | 5.3× faster |
-| Time to open a document | 1,427 ms | 1,018 ms | 29% faster |
-| CPU time to start | 2.17 s | 0.89 s | 59% less |
-| CPU when idle | 0.21% | 0.00% | 100% less |
+| Download (ZIP) | 166.0 MB | 92.9 MB | 44% smaller |
+| Installed folder | 458.7 MB | 290.1 MB | 37% smaller |
+| Files on disk | 108 | 27 | 75% fewer |
+| Time to window | 691 ms | 138 ms | 5.0× faster |
+| Time to open a document | 1,293 ms | 865 ms | 33% faster |
+| CPU time to start | 1.77 s | 0.89 s | 50% less |
+| CPU when idle | 0.04% | 0.00% | 100% less |
 | Processes | 5 | 1 | 80% fewer |
-| Memory (working set) | 461.3 MB | 279.8 MB | 39% less |
-| Memory (private bytes) | 296.0 MB | 207.9 MB | 30% less |
-| Threads | 112 | 8 | 93% fewer |
-| Handles | 2,205 | 227 | 90% fewer |
+| Memory (working set) | 453.9 MB | 295.3 MB | 35% less |
+| Memory (private bytes) | 259.5 MB | 208.4 MB | 20% less |
+| Threads | 106 | 8 | 92% fewer |
+| Handles | 2,118 | 312 | 85% fewer |
 
-Measured on Windows 10 22H2 with an Intel Core i7-8750H and 8 GB of RAM,
-opening a short Markdown file. Each figure is the median of three runs.
-Memory, threads and handles are summed over all of the app's processes,
-15 seconds after the document opened; idle CPU is averaged over the next
-10 seconds.
+Measured by the [Compare with Electron](.github/workflows/compare.yml)
+workflow in the release's
+[build](https://github.com/XTSoftwareLabs/marktext-native-win/actions/runs/46112135132),
+on a GitHub-hosted runner with Windows Server 2025, an AMD EPYC 7763 (4
+logical processors) and 16 GB of RAM, opening a short Markdown file. Each
+figure is the median of three runs, after one warm-up run per build. Memory,
+threads and handles are summed over all of the app's processes, 15 seconds
+after the document opened; idle CPU is averaged over the next 10 seconds.
+Sizes are in MiB. Timings vary between runners, so compare the two builds
+with each other rather than with figures from another run.
 
 ## How it is built
 
